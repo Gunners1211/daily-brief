@@ -14,14 +14,18 @@ GOOGLE = [
     "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-GB&gl=GB&ceid=GB:en",
     "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-GB&gl=GB&ceid=GB:en",
 ]
+# Financial Times headlines: used only to judge importance, never displayed
+FT = ["https://www.ft.com/rss/home/uk"]  # home section only
+CITYAM = "https://www.cityam.com/feed/"
+CNBC = "https://www.cnbc.com/id/10000664/device/rss/rss.html"
 TOP_STORIES = 5
 # section name, number of stories, feeds
 SECTIONS = [
     ("UK news", 5, [BBC + "news/uk/rss.xml", GU + "uk-news/rss", SKY + "uk.xml"]),
     ("Politics", 5, [BBC + "news/politics/rss.xml", GU + "politics/rss", SKY + "politics.xml"]),
     ("World affairs", 5, [BBC + "news/world/rss.xml", GU + "world/rss", SKY + "world.xml"]),
-    ("Business and economy", 5, [BBC + "news/business/rss.xml", GU + "uk/business/rss", SKY + "business.xml"]),
-    ("Money and markets", 5, [GU + "uk/money/rss", GU + "business/stock-markets/rss"]),
+    ("Business and economy", 5, [BBC + "news/business/rss.xml", GU + "uk/business/rss", SKY + "business.xml", CITYAM]),
+    ("Money and markets", 5, [GU + "uk/money/rss", GU + "business/stock-markets/rss", CNBC]),
     ("Sport", 5, [BBC + "sport/football/teams/arsenal/rss.xml", BBC + "sport/rss.xml", GU + "uk/sport/rss"]),
 ]
 # words that push a story up its section
@@ -52,7 +56,8 @@ def read_feed(url):
         link = (item.findtext("link") or "").strip()
         title = clean(item.findtext("title"))
         if published >= cutoff and title and link.startswith("https://"):
-            source = "BBC" if "bbci" in url else "Sky News" if "skynews" in url else "The Guardian"
+            names = {"bbci": "BBC", "skynews": "Sky News", "cityam": "City AM", "cnbc": "CNBC"}
+            source = next((n for key, n in names.items() if key in url), "The Guardian")
             items.append({"headline": title, "summary": clean(item.findtext("description")), "url": link, "source": source})
     return items
 
@@ -68,7 +73,9 @@ def same_story(a, b):
 
 def safe_read(url):
     try:
-        return read_feed(url)
+        items = read_feed(url)
+        print(f"{len(items)} stories from {url}")
+        return items
     except Exception as error:
         print(f"Skipped {url}: {error}")
         return []
@@ -83,11 +90,16 @@ def collect():
     # Google News headlines end with " - Publisher"
     google = [words(item["headline"].rsplit(" - ", 1)[0]) for url in GOOGLE for item in safe_read(url)[:30]]
 
+    ft = [words(item["headline"]) for url in FT for item in safe_read(url)]
+    print(f"FT headlines read: {len(ft)}")
+
     for story in pool:
+        story["ft"] = any(len(story["words"] & f) >= 2 for f in ft)
         covered = {other["source"] for other in pool if same_story(story["words"], other["words"])}
         score = 3 * len(covered - {story["source"]})
         score += 4 if any(same_story(story["words"], g) for g in google) else 0
         score += max(0, 10 - story["position"]) / 3
+        score += 6 if story["ft"] else 0
         text = story["headline"].lower()
         score += 5 if any(re.search(rf"\b{re.escape(k)}", text) for k in FAVOURITES.get(story["section"], [])) else 0
         story["score"] = score
@@ -110,8 +122,14 @@ def collect():
     # sport and money tips are kept out of the front-page top stories
     take([s for s in ranked if s["section"] not in ("Sport", "Money and markets")], TOP_STORIES, "Top stories")
     for section, wanted, _ in SECTIONS:
-        take([s for s in ranked if s["section"] == section], wanted)
-    keys = ("section", "headline", "summary", "url", "source")
+        candidates = [s for s in ranked if s["section"] == section]
+        if section == "Business and economy":
+            # always show up to two City AM stories, then fill the rest by rank
+            before = len(chosen)
+            take([s for s in candidates if s["source"] == "City AM"], 2, section)
+            wanted -= len(chosen) - before
+        take(candidates, wanted)
+    keys = ("section", "headline", "summary", "url", "source", "ft")
     return [{k: story[k] for k in keys} for story in chosen]
 
 
@@ -160,6 +178,7 @@ function story(s, lead) {
   const link = el('a', 'Read at ' + s.source, 'src');
   link.href = s.url;
   a.append(el('h3', s.headline), el('p', s.summary), link);
+  if (s.ft) a.append(el('span', ' · Topic also in FT headlines', 'meta'));
   return a;
 }
 // A drawn river skyline, used instead of news photographs
@@ -195,7 +214,10 @@ function show(e) {
     }
     sections[s.section].append(story(s));
   });
-  main.append(el('p', 'Headlines and summaries from BBC, Guardian and Sky News feeds, ranked automatically.', 'meta'));
+  main.append(el('p', 'Headlines and summaries from BBC, Guardian, Sky News, City AM and CNBC feeds, ranked automatically.', 'meta'));
+  const ftLink = el('a', 'Open the Financial Times', 'src');
+  ftLink.href = 'https://www.ft.com/';
+  main.append(ftLink);
 }
 function archive() {
   document.getElementById('date').textContent = 'Archive';
