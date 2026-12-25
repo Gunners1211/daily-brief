@@ -7,14 +7,28 @@ from zoneinfo import ZoneInfo
 
 BBC = "https://feeds.bbci.co.uk/"
 GU = "https://www.theguardian.com/"
+SKY = "https://feeds.skynews.com/feeds/rss/"
+# Google News top headlines: used only to judge importance, never displayed
+GOOGLE = [
+    "https://news.google.com/rss?hl=en-GB&gl=GB&ceid=GB:en",
+    "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-GB&gl=GB&ceid=GB:en",
+    "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-GB&gl=GB&ceid=GB:en",
+]
+TOP_STORIES = 5
 # section name, number of stories, feeds
 SECTIONS = [
-    ("UK news", 2, [BBC + "news/uk/rss.xml", GU + "uk-news/rss"]),
-    ("World affairs", 2, [BBC + "news/world/rss.xml", GU + "world/rss"]),
-    ("Business and economy", 1, [BBC + "news/business/rss.xml", GU + "uk/business/rss"]),
-    ("Technology and science", 2, [BBC + "news/technology/rss.xml", GU + "science/rss"]),
-    ("Sport", 1, [BBC + "sport/rss.xml", GU + "uk/sport/rss"]),
+    ("UK news", 5, [BBC + "news/uk/rss.xml", GU + "uk-news/rss", SKY + "uk.xml"]),
+    ("Politics", 5, [BBC + "news/politics/rss.xml", GU + "politics/rss", SKY + "politics.xml"]),
+    ("World affairs", 5, [BBC + "news/world/rss.xml", GU + "world/rss", SKY + "world.xml"]),
+    ("Business and economy", 5, [BBC + "news/business/rss.xml", GU + "uk/business/rss", SKY + "business.xml"]),
+    ("Money and markets", 5, [GU + "uk/money/rss", GU + "business/stock-markets/rss"]),
+    ("Sport", 5, [BBC + "sport/football/teams/arsenal/rss.xml", BBC + "sport/rss.xml", GU + "uk/sport/rss"]),
 ]
+# words that push a story up its section
+FAVOURITES = {"Sport": ["arsenal"], "Money and markets": ["interest rate", "inflation", "mortgage", "energy bill", "tax"]}
+# headlines containing any of these are dropped
+BLOCKED = []
+STOPWORDS = set("that this with from have will after over says said what when your about into more than been their they were amid could would news live year years first last people".split())
 
 
 def clean(text):
@@ -38,36 +52,67 @@ def read_feed(url):
         link = (item.findtext("link") or "").strip()
         title = clean(item.findtext("title"))
         if published >= cutoff and title and link.startswith("https://"):
-            items.append({
-                "headline": title,
-                "summary": clean(item.findtext("description")),
-                "url": link,
-                "source": "BBC" if "bbc" in url else "The Guardian",
-            })
+            source = "BBC" if "bbci" in url else "Sky News" if "skynews" in url else "The Guardian"
+            items.append({"headline": title, "summary": clean(item.findtext("description")), "url": link, "source": source})
     return items
 
 
+def words(headline):
+    return {w for w in re.findall(r"[a-z0-9]+", headline.lower()) if len(w) > 3 and w not in STOPWORDS}
+
+
+def same_story(a, b):
+    shared = a & b
+    return len(shared) >= 3 or (len(shared) >= 2 and len(shared) / len(a | b) >= 0.3)
+
+
+def safe_read(url):
+    try:
+        return read_feed(url)
+    except Exception as error:
+        print(f"Skipped {url}: {error}")
+        return []
+
+
 def collect():
-    stories, seen = [], set()
-    for name, wanted, urls in SECTIONS:
-        feeds = []
+    pool = []
+    for section, _, urls in SECTIONS:
         for url in urls:
-            try:
-                feeds.append(read_feed(url))
-            except Exception as error:
-                print(f"Skipped {url}: {error}")
-        # alternate between publishers, keeping each feed's own order
-        mixed = [feed[i] for i in range(30) for feed in feeds if i < len(feed)]
+            for position, story in enumerate(safe_read(url)[:30]):
+                pool.append({**story, "section": section, "position": position, "words": words(story["headline"])})
+    # Google News headlines end with " - Publisher"
+    google = [words(item["headline"].rsplit(" - ", 1)[0]) for url in GOOGLE for item in safe_read(url)[:30]]
+
+    for story in pool:
+        covered = {other["source"] for other in pool if same_story(story["words"], other["words"])}
+        score = 3 * len(covered - {story["source"]})
+        score += 4 if any(same_story(story["words"], g) for g in google) else 0
+        score += max(0, 10 - story["position"]) / 3
+        text = story["headline"].lower()
+        score += 5 if any(re.search(rf"\b{re.escape(k)}", text) for k in FAVOURITES.get(story["section"], [])) else 0
+        story["score"] = score
+
+    ranked = sorted(pool, key=lambda s: s["score"], reverse=True)
+    chosen = []
+
+    def take(candidates, wanted, label=None):
         count = 0
-        for story in mixed:
+        for story in candidates:
             if count == wanted:
                 break
-            if story["url"] in seen or story["headline"].lower() in seen:
+            if any(word in story["headline"].lower() for word in BLOCKED):
                 continue
-            seen.update([story["url"], story["headline"].lower()])
-            stories.append({"section": name, **story})
+            if any(story["url"] == c["url"] or same_story(story["words"], c["words"]) for c in chosen):
+                continue
+            chosen.append({**story, "section": label or story["section"]})
             count += 1
-    return stories
+
+    # sport and money tips are kept out of the front-page top stories
+    take([s for s in ranked if s["section"] not in ("Sport", "Money and markets")], TOP_STORIES, "Top stories")
+    for section, wanted, _ in SECTIONS:
+        take([s for s in ranked if s["section"] == section], wanted)
+    keys = ("section", "headline", "summary", "url", "source")
+    return [{k: story[k] for k in keys} for story in chosen]
 
 
 PAGE = """<!doctype html>
@@ -79,11 +124,19 @@ PAGE = """<!doctype html>
 body{margin:0;background:#fff;color:#121417;font:18px/1.55 Newsreader,Georgia,serif}
 main,header{max-width:720px;margin:auto;padding:0 16px}
 header{text-align:center}
-h1{font-size:clamp(34px,10.5vw,70px);text-transform:uppercase;white-space:nowrap;margin:14px 0 4px;line-height:1}
-h2{font:600 14px "Libre Franklin",sans-serif;color:#8c1d2f;border-top:2px solid #121417;padding-top:8px;margin:28px 0 0}
+h1{font-size:clamp(32px,9.8vw,70px);text-transform:uppercase;white-space:nowrap;margin:14px 0 4px;line-height:1}
+h2{font-size:26px;border-top:2px solid #121417;padding-top:8px;margin:30px 0 0}
 h3{font-size:25px;line-height:1.15;margin:0 0 6px}
 article{overflow-wrap:anywhere;padding:14px 0;border-bottom:1px solid #d9dce0}
-article.lead h3{font-size:36px}
+article.lead{border-bottom:3px double #121417;padding:18px 0 20px}
+article.lead h3{font-size:clamp(33px,9vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+article.lead p{font-size:21px;line-height:1.45;margin:10px 0}
+.kicker{font:600 13px "Libre Franklin",sans-serif;color:#8c1d2f;margin-bottom:8px}
+article.lead p.kicker{font-size:13px;margin:0 0 8px}
+svg{display:block;width:100%;height:auto;margin-bottom:14px}
+.jump{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #d9dce0;padding:6px 0}
+.jump button{background:none;border:0;padding:5px 0;font:14px "Libre Franklin",sans-serif;color:#555b63}
+section{scroll-margin-top:10px}
 p{margin:0 0 6px}
 a{color:#173a5e}
 .meta,nav,input,a.src{font:14px "Libre Franklin",sans-serif;color:#555b63}
@@ -109,14 +162,40 @@ function story(s, lead) {
   a.append(el('h3', s.headline), el('p', s.summary), link);
   return a;
 }
+// A drawn river skyline, used instead of news photographs
+function art() {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 640 300');
+  svg.setAttribute('aria-hidden', 'true');
+  const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); };
+  add('rect', {width: 640, height: 300, fill: '#dfe6ec'});
+  add('circle', {cx: 490, cy: 76, r: 36, fill: '#8c1d2f'});
+  [110, 70, 140, 90, 170, 80, 120, 60, 150, 100].forEach((h, i) =>
+    add('rect', {x: i * 64, y: 230 - h, width: 58, height: h, fill: i % 2 ? '#173a5e' : '#3d5f80'}));
+  add('rect', {y: 230, width: 640, height: 70, fill: '#121417'});
+  add('path', {d: 'M0 252 Q160 232 320 255 T640 248 V278 Q480 296 320 276 T0 280 Z', fill: '#7895ae'});
+  return svg;
+}
 function show(e) {
   document.getElementById('date').textContent = long(e.date) + ', updated ' + e.time;
-  main.replaceChildren(el('p', 'Headlines and summaries from publisher feeds, selected automatically.', 'meta'));
-  let section = '';
-  e.stories.forEach((s, i) => {
-    if (s.section !== section) main.append(el('h2', section = s.section));
-    main.append(story(s, i === 0));
+  const [first, ...rest] = e.stories;
+  const jump = el('div', '', 'jump');
+  const lead = story(first, true);
+  lead.prepend(art(), el('p', first.section, 'kicker'));
+  main.replaceChildren(jump, lead);
+  const sections = {};
+  rest.forEach(s => {
+    if (!sections[s.section]) {
+      const box = sections[s.section] = el('section');
+      box.append(el('h2', s.section));
+      const button = el('button', s.section);
+      button.onclick = () => box.scrollIntoView({behavior: 'smooth'});
+      jump.append(button);
+      main.append(box);
+    }
+    sections[s.section].append(story(s));
   });
+  main.append(el('p', 'Headlines and summaries from BBC, Guardian and Sky News feeds, ranked automatically.', 'meta'));
 }
 function archive() {
   document.getElementById('date').textContent = 'Archive';
