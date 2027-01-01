@@ -1,0 +1,286 @@
+{
+ "date": "2027-01-01",
+ "time": "15:03",
+ "stories": [
+  {
+   "section": "Top stories",
+   "headline": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
+   "summary": "President Trump says he expects the Castro family \"would be leaving\" Cuba and \"all options\" remain on the table.",
+   "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": true
+  },
+  {
+   "section": "Top stories",
+   "headline": "Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
+   "summary": "US President Donald Trump has raised tariffs on cars imported from Canada in the latest round of a trade war the White House had launched against its neighbour.",
+   "url": "https://news.sky.com/story/donald-trump-reignites-trade-war-by-raising-tariffs-on-canadian-cars-and-auto-parts-13629038",
+   "source": "Sky News",
+   "ft": false
+  },
+  {
+   "section": "Top stories",
+   "headline": "Tackling cost of living crisis at heart of plans for 2027, says Burnham",
+   "summary": "PM says in new year message that now is the time to get UK ‘back on the right track’ – but makes no mention of energy price cap rise Andy Burnham has said his government has “done the talking” as he put tackling the cost of living crisis at the heart of his plans for 2027. In his first new year message as prime…",
+   "url": "https://www.theguardian.com/politics/2026/dec/31/cost-of-living-plans-2027-andy-burnham-new-year-message",
+   "source": "The Guardian",
+   "ft": true
+  },
+  {
+   "section": "Top stories",
+   "headline": "Trump 'briefed that Cuban drones could target his Florida estate'",
+   "summary": "Donald Trump said he was briefed, ahead of the US strike on Cuba, that its drones could target his Mar-a-Lago estate in Florida - the site of December's G20 summit of world leaders.",
+   "url": "https://news.sky.com/story/trump-claims-he-was-briefed-that-cuban-drones-could-target-his-florida-estate-13628984",
+   "source": "Sky News",
+   "ft": false
+  },
+  {
+   "section": "Top stories",
+   "headline": "Energy bills rise for millions as price cap jumps by 26%",
+   "summary": "Gas and electricity costs rise as the weather turns colder but 20 million homes will get a £100 payment.",
+   "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "UK news",
+   "headline": "Poker player, pilot and part-time wrestler among new Traitors contestants",
+   "summary": "The 23 contestants also include a political assistant, an A&E nurse, a bus driver, a farmer and a primary school teacher.",
+   "url": "https://www.bbc.co.uk/news/articles/cxlyyqglyr4jo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "UK news",
+   "headline": "Storm Eric ushers in UK new year with snow, ice and wind warnings",
+   "summary": "Snow expected in parts of Wales, Midlands and southern England after man dies in Cairngorms ‘small avalanche’ Storm Eric will bring heavy rain, strong winds and snow in England and Wales on New Year’s Day, while climbers in the Scottish Highlands have been urged to take extra care after the death of a mountaineer in…",
+   "url": "https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "UK news",
+   "headline": "Subsidiary of veterinary group ‘unlawfully’ collected direct debits from pet owners, legal filings set out",
+   "summary": "Court disclosures made as part of long-running dispute between vet brand and payment processing startup it had acquired A subsidiary of the UK’s largest veterinary group, which is reportedly considering a multibillion-pound London stock market flotation, “unlawfully” collected direct debits from thousands of pet…",
+   "url": "https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "UK news",
+   "headline": "UK mobile and landline calls will now be free in BT phone boxes",
+   "summary": "BT has announced that it is making UK mobile and landline calls free from all its phone boxes.",
+   "url": "https://news.sky.com/story/uk-mobile-and-landline-calls-will-now-be-free-in-bt-phone-boxes-13629012",
+   "source": "Sky News",
+   "ft": false
+  },
+  {
+   "section": "UK news",
+   "headline": "Lee Rigby killer in court over alleged attack on prison officer",
+   "summary": "One of the killers of soldier Lee Rigby has appeared in court charged with attacking a prison officer at a maximum security jail.",
+   "url": "https://news.sky.com/story/lee-rigby-killer-michael-adebolajo-in-court-over-alleged-attack-on-prison-officer-13629057",
+   "source": "Sky News",
+   "ft": false
+  },
+  {
+   "section": "Politics",
+   "headline": "Burnham’s ‘growth in every postcode’ goal will fail unless less is spent in London, says thinktank",
+   "summary": "London receives four times more investment per person from public financial institutions than West Midlands, research by Demos finds Andy Burnham will fail in his goal of achieving growth in every postcode unless Britain’s public financial institutions start spending less in London and channel more money into the rest…",
+   "url": "https://www.theguardian.com/politics/2026/dec/31/growth-in-every-postcode-demands-investment-outside-london-report",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Politics",
+   "headline": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+   "summary": "Nigel Farage's party wants to abolish the licence fee and stop government plans to charge every household an annual £150.",
+   "url": "https://www.bbc.co.uk/news/articles/cm788e8ppjjxo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "Politics",
+   "headline": "Nuclear plant could be built in south Wales without UK government signoff",
+   "summary": "Untested area of devolved planning laws in Wales means plans for ‘micro’ plant are under way despite safety concerns A “micro” nuclear energy plant could be built in south Wales without UK government permission under an untested area of devolution law, raising concerns about national oversight. Plans for the privately…",
+   "url": "https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Politics",
+   "headline": "Number of migrants arriving in UK after crossing Channel lowest in six years",
+   "summary": "The number of migrants who arrived in the UK in 2026 after crossing the English Channel was the lowest annual total for six years, according to Home Office data.",
+   "url": "https://news.sky.com/story/number-of-migrants-arriving-in-uk-after-crossing-english-channel-lowest-in-six-years-13629070",
+   "source": "Sky News",
+   "ft": false
+  },
+  {
+   "section": "Politics",
+   "headline": "Track UK's latest migration numbers - net migration, visas, asylum and small boats",
+   "summary": "Use our interactive tracker to explore the latest migration statistics for the UK",
+   "url": "https://www.bbc.co.uk/news/articles/c70989jrdweo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "World affairs",
+   "headline": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+   "summary": "President Trump accuses Iran of \"misbehaving\" after Tehran said it was \"locked and loaded\" to confront any new aggression.",
+   "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "World affairs",
+   "headline": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+   "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day.",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "World affairs",
+   "headline": "Trump says US working to get stranded Americans out of Cuba",
+   "summary": "Commercial flights disrupted after US attack as state department says ‘no higher priority’ than Americans’ safety Donald Trump has said his administration is working to get Americans stranded in Cuba out of the country, after commercial flights to the island nation were disrupted following a US strike on a naval…",
+   "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-americans-stranded",
+   "source": "The Guardian",
+   "ft": true
+  },
+  {
+   "section": "World affairs",
+   "headline": "News of Kashmir avalanche did not reach outside world for days, locals tell BBC",
+   "summary": "Villagers say they were left to search for survivors on their own as mobile networks were down and roads blocked.",
+   "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "World affairs",
+   "headline": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
+   "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+   "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "Business and economy",
+   "headline": "Trump signs law banning Chinese cars from US market until at least 2042",
+   "summary": "US president Donald Trump has signed legislation to ban Chinese cars from being sold in America until at least 2042 after lawmakers raised concerns over national security and jobs, the White House has said. The legislation, known as the Connected Vehicle Security Act, would allow the US Department of Commerce to…",
+   "url": "https://www.cityam.com/trump-signs-law-banning-chinese-cars-from-us-market-until-at-least-2042/",
+   "source": "City AM",
+   "ft": false
+  },
+  {
+   "section": "Business and economy",
+   "headline": "Rugby business in 2027: Lions, World Cup, Barrett, Wales and Twickenham",
+   "summary": "There’s a lot going on this year across rugby, with a World Cup and a British and Irish Lions tour. But after a stabilising year in 2026, what can we look forward to in 2027? British and Irish Lions Women’s The women’s game in 2027 will be defined by the first ever female British and [...]",
+   "url": "https://www.cityam.com/rugby-business-in-2027-lions-world-cup-barrett-wales-and-twickenham/",
+   "source": "City AM",
+   "ft": false
+  },
+  {
+   "section": "Business and economy",
+   "headline": "Why has the US banned Chinese cars?",
+   "summary": "Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?",
+   "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "Business and economy",
+   "headline": "‘I’ve completely stopped using the oven’: how British households cope with ever-higher energy bills",
+   "summary": "Even before the 26% Ofgem price cap rise some people were finding normal activities such as cooking and putting on the heating out of reach Record numbers sought help with energy debt in 2026 Energy bills shock and savings tax changes: the key dates for British households Energy bills for millions of British…",
+   "url": "https://www.theguardian.com/money/2027/jan/01/how-readers-cope-with-ever-higher-energy-bills",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Business and economy",
+   "headline": "EVs cause electricity use in Great Britain to climb for third year in a row",
+   "summary": "Growing appetite for AI and air conditioning also behind rising power consumption, says Carbon Brief Decades of falling electricity use have come to an end in Great Britain after the growing popularity of electric vehicles caused power consumption to climb in 2026 for the third year in a row. Consumption climbed by…",
+   "url": "https://www.theguardian.com/business/2027/jan/01/evs-electricity-use-great-britain-ai-air-conditioning",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Money and markets",
+   "headline": "FTSE 100 ends the year 10% up despite war and rising interest rates",
+   "summary": "UK’s blue-chip share index extends its winning streak to a record-equalling six years in a row The FTSE 100 has equalled its longest run of annual gains, rising by more than 10% in 2026 despite war, rising interest rates and growing uncertainty over the artificial intelligence boom buffeting global markets. Britain’s…",
+   "url": "https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Money and markets",
+   "headline": "Record numbers sought help with energy debt in 2026, says Citizens Advice",
+   "summary": "Charity ‘bracing’ for an increase in inquiries from those on prepayment meters after Friday’s price rise ‘I’ve completely stopped using the oven’: how British households cope with ever-higher energy bills Energy bills jump: how to switch providers and is it worth it? A record number of people turned to Citizens Advice…",
+   "url": "https://www.theguardian.com/money/2027/jan/01/energy-debt-in-2026-citizens-advice-price-rise",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Money and markets",
+   "headline": "FTSE 100 equals its best annual streak ever; oil price jumps 6% as Trump ‘weighs fresh attacks on Iran’ – as it happened",
+   "summary": "London stock market achieves record-equalling sixth annual gain in a row, after rising 10.3% in 2026 Iran ‘locked and loaded’ after reports Trump is planning large-scale attack Today’s jump means the price of Brent crude has gained around 46% so far this year. That would be its biggest annual rise since 2021, when it…",
+   "url": "https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Money and markets",
+   "headline": "Steady growth or rough landing? What City and Wall Street analysts are predicting for 2027",
+   "summary": "The consensus is optimistic, but some believe a belligerent White House and uncertainty over AI could mean a painful crash for the global economy The coming year will bring steady global growth, disinflation and a soft landing for the AI boom in the US. As the global economy remains relatively resilient, central banks…",
+   "url": "https://www.theguardian.com/business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Money and markets",
+   "headline": "Newly renovated homes for sale in England – in pictures",
+   "summary": "From a country cottage with all its character preserved to a ground-floor London flat with a modern extension",
+   "url": "https://www.theguardian.com/money/gallery/2027/jan/01/newly-renovated-homes-for-2027-for-sale-in-england",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Sport",
+   "headline": "Could Vini Jr go to Arsenal?",
+   "summary": "Clinton Morrison believes there is a good chance Vinicius Junior will join Arsenal on loan in the January transfe window.",
+   "url": "https://www.bbc.co.uk/sport/videos/c6vgg5p13l24o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "Sport",
+   "headline": "Arsenal's Dowman signs first professional contract",
+   "summary": "Max Dowman signs his first professional contract at Arsenal with the deal running until 2029.",
+   "url": "https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "Sport",
+   "headline": "Maguire penalty award at Arsenal was incorrect - panel",
+   "summary": "Manchester United should not have been awarded a penalty in their 3-2 defeat at Arsenal on 2 December, the Premier League's Key Match Incidents Panel rules.",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  },
+  {
+   "section": "Sport",
+   "headline": "PDC world darts quarter-finals: Anderson v Smith, Joyce sails past Soutar, and more – live",
+   "summary": "Last eight begins with play from 12.30pm GMT in London Humphries v Gilding, Littler v Cross to follow | Email Rob Joyce breaks! Soutar 0-1 Joyce (2-3) Joyce takes the first set with a 106 average. He took control of the leg by hitting his second 180 of the match, but Soutar almost pinched it when he missed tops for a…",
+   "url": "https://www.theguardian.com/sport/live/2027/jan/01/pdc-world-darts-quarter-finals-live-luke-littler-gary-anderson-ross-smith-luke-humphries",
+   "source": "The Guardian",
+   "ft": false
+  },
+  {
+   "section": "Sport",
+   "headline": "Arsenal fan calls Raya 'best keeper in the world'",
+   "summary": "Arsenal fan MK says the win over Fulham highlighted just how good David Raya is",
+   "url": "https://www.bbc.co.uk/sport/football/videos/cwd00279g5v8o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "ft": false
+  }
+ ]
+}
